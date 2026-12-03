@@ -2,7 +2,7 @@
 
 A relational database project that models a board game in SQLite, uses SQL to replay a fixed sequence of turns, records an audit trail and presents a player leaderboard.
 
-The project brings together database design, state-changing SQL, reporting queries and reproducible validation. This repository presents the project's purpose, capabilities and verified outcomes. The implementation and detailed solution materials are retained privately.
+The project brings together database design, state-changing SQL, reporting queries and reproducible validation. This repository presents the project's purpose, component structure and verified outcomes, with diagrams and a test-results report. The implementation and detailed solution materials are retained privately.
 
 ## What the project does
 
@@ -20,6 +20,10 @@ The complete implementation includes:
 
 ## How the components fit together
 
+![High-level component structure of the SQLite project](assets/component-overview.png)
+
+This diagram describes the complete implementation at component level. It does not expose the full schema or ERD. See the [architecture and repository guide](docs/architecture.md) for responsibilities and the public file structure.
+
 The workflow starts with scenario data and SQL scripts. The scripts update the relational database and append turn snapshots. A database view presents the current leaderboard, while a separate verification process checks the resulting state and reports failures.
 
 SQL performs the game-state changes and reporting calculations. Python handles execution, output and verification rather than replacing the SQL with an application-layer game engine.
@@ -36,6 +40,10 @@ SQL performs the game-state changes and reporting calculations. Python handles e
 | Reproducibility | Run a defined script sequence from an empty database, using Python's standard library and the same verification command locally and in CI. |
 
 ## Verification results
+
+![Validation summary rendered from actual captured test output](assets/validation-summary.png)
+
+The image is a report generated from captured test output, not a screenshot of a CI interface. See the [validation record](docs/validation.md) and [machine-readable results](docs/validation-results.json) for the environments, checks and evidence scope. Historical CI results refer to the implementation before this repository became a public overview; there is no current public CI workflow.
 
 Validation was completed on **3 December 2026** for the implementation retained privately:
 
@@ -62,7 +70,7 @@ These results describe the fixed replay and the tested edge cases. They are not 
 
 The project implements a defined scenario rather than an interactive game or a general rule engine. Turn effects are expressed in explicit SQL scripts. The audit trail captures turn-end state rather than every individual financial event, and the schema does not enforce every gameplay rule through database constraints.
 
-The public repository contains a project overview only. Source code, SQL examples, full schema and ERD, scenario data, expected answers, test implementations and original assessment materials are not included. A technical walkthrough or permitted implementation review can be discussed on request through the channel used to contact me.
+The public repository contains project documentation, a component diagram and a validation summary. Source code, SQL examples, full schema and ERD, scenario data, expected answers, test implementations and original assessment materials are not included. A technical walkthrough or permitted implementation review can be discussed on request through the channel used to contact me.
 
 ## Background and contribution
 

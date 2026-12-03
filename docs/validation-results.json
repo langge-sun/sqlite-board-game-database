@@ -1,0 +1,90 @@
+{
+  "run_date": "2026-12-03",
+  "evidence_type": "summary of captured local test output",
+  "implementation_published": false,
+  "local_runs": [
+    {
+      "python": "3.9.6",
+      "sqlite": "3.43.2",
+      "status": "passed",
+      "checks_run": 6,
+      "checks": [
+        {
+          "name": "Scenario, audit and leaderboard checks",
+          "status": "passed"
+        },
+        {
+          "name": "Building-order regression",
+          "status": "passed"
+        },
+        {
+          "name": "Reporting edge cases",
+          "status": "passed"
+        },
+        {
+          "name": "Constraints and transaction rollback",
+          "status": "passed"
+        },
+        {
+          "name": "Original-source preservation",
+          "status": "passed"
+        },
+        {
+          "name": "Replay output reconciliation",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "python": "3.12.16",
+      "sqlite": "3.53.1",
+      "status": "passed",
+      "checks_run": 6,
+      "checks": [
+        {
+          "name": "Scenario, audit and leaderboard checks",
+          "status": "passed"
+        },
+        {
+          "name": "Building-order regression",
+          "status": "passed"
+        },
+        {
+          "name": "Reporting edge cases",
+          "status": "passed"
+        },
+        {
+          "name": "Constraints and transaction rollback",
+          "status": "passed"
+        },
+        {
+          "name": "Original-source preservation",
+          "status": "passed"
+        },
+        {
+          "name": "Replay output reconciliation",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "historical_ci": {
+    "status": "passed",
+    "environments": [
+      {
+        "python": "3.9.25",
+        "sqlite": "3.37.2",
+        "checks_run": 6,
+        "status": "passed"
+      },
+      {
+        "python": "3.12.16",
+        "sqlite": "3.37.2",
+        "checks_run": 6,
+        "status": "passed"
+      }
+    ],
+    "note": "Verified from archived CI logs before conversion to a documentation-only public repository. No current public CI workflow is claimed."
+  },
+  "scope": "Fixed scenario and tested edge cases; not a measure of full game-rule coverage."
+}
